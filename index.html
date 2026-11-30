@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OLX Uzbekistan — Savdo Platformasi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300e8f5'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%23000'%3EOLX%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- ============ SHAPKA (header) ============ -->
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="logo" href="#/" aria-label="OLX Uzbekistan">
+        <span class="logo-mark">OLX</span><span class="logo-text">Uzbekistan</span>
+      </a>
+
+      <div class="hdr-actions">
+        <select id="lang-select" class="lang-select" onchange="setLanguage(this.value)" aria-label="Til">
+          <option value="uz">O'Z</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <button class="hdr-icon" onclick="toggleTheme()" id="theme-btn" aria-label="Mavzu"><i class="fa-solid fa-moon"></i></button>
+
+        <a class="hdr-icon hide-mobile" href="#/chats" aria-label="Xabarlar"><i class="fa-regular fa-comment"></i><span class="badge" id="badge-chats"></span></a>
+        <a class="hdr-icon hide-mobile" href="#/favs" aria-label="Saqlanganlar"><i class="fa-regular fa-heart"></i><span class="badge" id="badge-favs"></span></a>
+        <a class="hdr-icon" href="#/cart" aria-label="Savatcha"><i class="fa-solid fa-cart-shopping"></i><span class="badge" id="badge-cart"></span></a>
+
+        <div class="drop" id="notif-drop">
+          <button class="hdr-icon" onclick="toggleDrop('notif-drop')" aria-label="Bildirishnomalar"><i class="fa-regular fa-bell"></i><span class="badge" id="badge-notif"></span></button>
+          <div class="drop-panel notif-panel" id="notif-panel"></div>
+        </div>
+
+        <div class="drop" id="profile-drop">
+          <button class="hdr-user" onclick="toggleDrop('profile-drop')" id="hdr-user-btn"><i class="fa-regular fa-user"></i><span id="hdr-user-name" class="hide-mobile"></span><span class="badge" id="badge-sales"></span></button>
+          <div class="drop-panel profile-panel" id="profile-panel"></div>
+        </div>
+
+        <button class="btn btn-light hide-mobile" onclick="go('new')"><span data-i18n="post_ad">E'lon berish</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ SAHIFALAR shu yerga chiziladi (render) ============ -->
+  <main id="app"></main>
+
+  <!-- ============ PASTKI QISM (footer) ============ -->
+  <footer class="ftr">
+    <div class="ftr-in">
+      <div class="ftr-brand">
+        <span class="logo-mark small">OLX</span>
+        <div><strong>OLX Uzbekistan</strong><p data-i18n="footer_desc">O'zbekistondagi e'lonlar platformasi</p></div>
+      </div>
+      <div class="ftr-links">
+        <a href="#" onclick="openInfo('about'); return false;" data-i18n="footer_about">Biz haqimizda</a>
+        <a href="#" onclick="openInfo('safety'); return false;" data-i18n="footer_safety">Xavfsizlik</a>
+        <a href="#" onclick="openInfo('help'); return false;" data-i18n="footer_help">Yordam</a>
+        <a href="#" onclick="openInfo('contact'); return false;" data-i18n="footer_contact">Aloqa</a>
+      </div>
+      <p class="ftr-note" data-i18n="footer_note">O'quv loyihasi (MARS IT). Haqiqiy savdo platformasi emas.</p>
+    </div>
+  </footer>
+
+  <!-- ============ TELEFON uchun pastki menyu ============ -->
+  <nav class="bottom-nav">
+    <a href="#/" data-route=""><i class="fa-solid fa-house"></i><span data-i18n="nav_home">Asosiy</span></a>
+    <a href="#/favs" data-route="favs"><i class="fa-regular fa-heart"></i><span data-i18n="nav_favs">Saqlangan</span></a>
+    <a href="#/new" data-route="new" class="bn-plus"><i class="fa-solid fa-plus"></i><span data-i18n="nav_post">E'lon</span></a>
+    <a href="#/chats" data-route="chats"><i class="fa-regular fa-comment"></i><span data-i18n="nav_chats">Xabarlar</span><span class="badge" id="badge-chats-m"></span></a>
+    <a href="#/myads" data-route="myads"><i class="fa-regular fa-user"></i><span data-i18n="nav_profile">Profil</span><span class="badge" id="badge-sales-m"></span></a>
+  </nav>
+
+  <!-- ============ OYNALAR (modal) ============ -->
+  <div class="modal" id="auth-modal">
+    <div class="modal-box">
+      <button class="modal-x" onclick="closeModal('auth-modal')" aria-label="Yopish">&times;</button>
+      <div class="auth-tabs">
+        <button id="tab-login" onclick="openAuth('login')" data-i18n="login">Kirish</button>
+        <button id="tab-register" onclick="openAuth('register')" data-i18n="register">Ro'yxatdan o'tish</button>
+      </div>
+      <form id="auth-form" onsubmit="submitAuth(event)" novalidate>
+        <div class="field reg-only"><label data-i18n="label_name">Ismingiz</label><input id="auth-name" autocomplete="name"></div>
+        <div class="field"><label data-i18n="label_email">Email</label><input id="auth-email" type="email" autocomplete="email"></div>
+        <div class="field reg-only"><label data-i18n="label_phone">Telefon</label><input id="auth-phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel"></div>
+        <div class="field"><label data-i18n="label_password">Parol</label><input id="auth-pass" type="password" autocomplete="current-password"></div>
+        <div class="field reg-only"><label data-i18n="label_password2">Parolni takrorlang</label><input id="auth-pass2" type="password" autocomplete="new-password"></div>
+        <p class="form-error" id="auth-error"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="auth-submit"></button>
+        <p class="demo-hint login-only"><i class="fa-solid fa-circle-info"></i> <span data-i18n="demo_hint">Demo sotuvchi:</span> <b>aziz@demo.uz</b> / <b>123456</b></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="profile-modal">
+    <div class="modal-box">
+      <button class="modal-x" onclick="closeModal('profile-modal')" aria-label="Yopish">&times;</button>
+      <h2 data-i18n="edit_profile">Profil</h2>
+      <form onsubmit="saveProfile(event)" novalidate>
+        <div class="field"><label data-i18n="label_name">Ismingiz</label><input id="profile-name"></div>
+        <div class="field"><label data-i18n="label_phone">Telefon</label><input id="profile-phone" type="tel"></div>
+        <div class="field"><label data-i18n="label_email">Email</label><input id="profile-email" disabled></div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_save">Saqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="password-modal">
+    <div class="modal-box">
+      <button class="modal-x" onclick="closeModal('password-modal')" aria-label="Yopish">&times;</button>
+      <h2 data-i18n="change_password">Parolni o'zgartirish</h2>
+      <form onsubmit="changePassword(event)" novalidate>
+        <div class="field"><label data-i18n="current_pass">Joriy parol</label><input id="current-pass" type="password"></div>
+        <div class="field"><label data-i18n="new_pass">Yangi parol</label><input id="new-pass" type="password"></div>
+        <div class="field"><label data-i18n="confirm_pass">Yangi parolni tasdiqlang</label><input id="confirm-pass" type="password"></div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_change">O'zgartirish</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="confirm-modal">
+    <div class="modal-box small">
+      <p id="confirm-text"></p>
+      <div class="row-btns">
+        <button class="btn btn-outline" onclick="closeModal('confirm-modal')" data-i18n="btn_no">Yo'q</button>
+        <button class="btn btn-danger" id="confirm-yes" data-i18n="btn_yes">Ha</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="info-modal">
+    <div class="modal-box info-box">
+      <button class="modal-x" onclick="closeModal('info-modal')" aria-label="Yopish">&times;</button>
+      <div id="info-content"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

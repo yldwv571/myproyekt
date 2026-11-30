@@ -1,0 +1,409 @@
+/* ===== OLX Uzbekistan — e'lonlar sayti ===== */
+:root{
+  --teal:#002f34;        /* asosiy to'q rang: shapka, tugmalar, matn */
+  --teal-soft:#3a7377;
+  --accent:#23e5db;      /* yorqin feruza */
+  --bg:#f2f4f5;          /* sahifa foni */
+  --card:#ffffff;        /* kartochka foni */
+  --text:#002f34;
+  --muted:#406367;
+  --line:#d8dfe0;
+  --danger:#ff5636;
+  --success:#1f9d55;
+  --warn:#ffb300;
+  --info:#3a77ff;
+  --radius:4px;
+  --shadow:0 1px 4px rgba(0,47,52,.12);
+  --hdr-bg:#002f34;
+  --hdr-text:#ffffff;
+  color-scheme: light;
+}
+[data-theme="dark"]{
+  --bg:#0b1a1c;
+  --card:#132a2d;
+  --text:#e7f3f4;
+  --muted:#9fb7ba;
+  --line:#26464a;
+  --teal-soft:#7fc8cc;
+  --shadow:0 1px 4px rgba(0,0,0,.5);
+  --hdr-bg:#071315;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--text)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+
+/* ---------- Tugmalar ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--radius);border:2px solid transparent;font-weight:700;font-size:15px;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+.btn-primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-primary:hover{background:transparent;color:var(--teal)}
+[data-theme="dark"] .btn-primary{background:var(--accent);border-color:var(--accent);color:#002f34}
+[data-theme="dark"] .btn-primary:hover{background:transparent;color:var(--accent)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--text)}
+.btn-outline:hover{box-shadow:inset 0 0 0 1px var(--text)}
+.btn-light{background:#fff;color:var(--teal);border-color:#fff}
+.btn-light:hover{background:transparent;color:#fff}
+.btn-danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn-success{background:var(--success);color:#fff;border-color:var(--success)}
+.btn-sm{height:36px;padding:0 14px;font-size:14px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link-btn{background:none;border:none;color:var(--teal-soft);font-weight:500;text-decoration:underline;font-size:14px}
+[data-theme="dark"] .link-btn{color:var(--accent)}
+
+/* ---------- Shapka ---------- */
+.hdr{background:var(--hdr-bg);color:var(--hdr-text);position:sticky;top:0;z-index:50}
+.hdr-in{max-width:1240px;margin:0 auto;padding:0 16px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:24px;letter-spacing:-.5px;color:#fff}
+.logo-mark{min-width:36px;height:36px;padding:0 7px;border-radius:8px;letter-spacing:-.5px;background:var(--accent);color:#002f34;display:grid;place-items:center;font-weight:900;font-size:19px;line-height:1}
+.logo-mark.small{min-width:32px;height:32px;font-size:15px}
+.hdr-actions{display:flex;align-items:center;gap:6px}
+.hdr-icon,.hdr-user{position:relative;background:none;border:none;color:#fff;height:40px;min-width:40px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:18px;border-radius:var(--radius)}
+.hdr-user{font-size:15px;font-weight:500}
+.hdr-user i{font-size:18px}
+.hdr-icon:hover,.hdr-user:hover{background:rgba(255,255,255,.1)}
+.lang-select{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:var(--radius);height:32px;padding:0 6px;font-size:13px;font-weight:700}
+.lang-select option{color:#002f34}
+.badge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--danger);color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;line-height:1}
+.badge.show{display:inline-flex}
+
+/* ---------- Ochiladigan menyular ---------- */
+.drop{position:relative}
+.drop-panel{position:absolute;right:0;top:48px;width:320px;max-width:calc(100vw - 24px);background:var(--card);color:var(--text);border-radius:var(--radius);box-shadow:0 8px 30px rgba(0,0,0,.25);display:none;z-index:60;overflow:hidden}
+.drop.open .drop-panel{display:block}
+.profile-panel a,.profile-panel button.menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;background:none;border:none;color:var(--text);font-size:15px;text-align:left}
+.profile-panel a:hover,.profile-panel button.menu-item:hover{background:var(--bg)}
+.profile-panel .menu-head{padding:14px 16px;border-bottom:1px solid var(--line)}
+.profile-panel .menu-head b{display:block;font-size:16px}
+.profile-panel .menu-sep{height:1px;background:var(--line)}
+.menu-count{margin-left:auto;background:var(--danger);color:#fff;border-radius:9px;font-size:12px;padding:1px 7px;font-weight:700}
+.notif-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.notif-list{max-height:380px;overflow-y:auto}
+.notif-item{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.notif-item:hover{background:var(--bg)}
+.notif-item.unread{background:rgba(35,229,219,.10)}
+.notif-ic{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
+.notif-item b{display:block;font-size:14px}
+.notif-item p{font-size:13px;color:var(--muted)}
+.notif-item time{font-size:12px;color:var(--muted)}
+.notif-empty{padding:28px 16px;text-align:center;color:var(--muted)}
+
+/* ---------- Asosiy sahifa ---------- */
+.hero{background:var(--card);padding:40px 0 34px;border-bottom:1px solid var(--line)}
+.big-search{display:flex;background:var(--card);border:2px solid var(--teal);border-radius:var(--radius);overflow:hidden}
+[data-theme="dark"] .big-search{border-color:var(--accent)}
+.bs-q,.bs-city{display:flex;align-items:center;gap:10px;padding:0 16px;height:60px}
+.bs-q{flex:1;min-width:0}
+.bs-city{border-left:1px solid var(--line);width:260px;flex:none}
+.bs-q i,.bs-city i{color:var(--muted);font-size:18px}
+.bs-q input,.bs-city select{flex:1;min-width:0;border:none;outline:none;background:transparent;height:100%;font-size:16px}
+.big-search .btn{height:auto;border-radius:0;padding:0 28px}
+.sec-title{font-size:28px;font-weight:700;margin:36px 0 22px;text-align:center}
+.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-weight:500;font-size:14px;cursor:pointer;padding:6px}
+.cat-ic{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#002f34;transition:transform .15s}
+.cat:hover .cat-ic{transform:scale(1.06)}
+.more-row{text-align:center;margin:28px 0 46px}
+
+/* ---------- Kartochkalar ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 16px rgba(0,47,52,.18)}
+.card-img{position:relative;aspect-ratio:4/3;background:var(--bg)}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-body{position:relative;padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card-title{font-size:15px;line-height:1.3;padding-right:30px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.card-cond{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 6px;align-self:flex-start}
+.card-price{font-weight:700;font-size:18px;margin-top:auto;padding-top:6px}
+.card-meta{font-size:12px;color:var(--muted)}
+.card-fav{position:absolute;top:10px;right:10px;background:none;border:none;font-size:20px;color:var(--text)}
+.card-fav.on{color:var(--danger)}
+.st-label{position:absolute;left:8px;top:8px;background:var(--teal);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+.st-label.reserved{background:var(--warn);color:#002f34}
+.card.is-sold .card-img img{filter:grayscale(1);opacity:.6}
+
+/* ---------- Ro'yxat (qidiruv) sahifasi ---------- */
+.search-row{display:flex;gap:10px;margin:24px 0 18px;background:var(--card);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow);flex-wrap:wrap}
+.search-row .inp{flex:1;min-width:200px}
+.list-layout{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start;margin-bottom:40px}
+.filters{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;position:sticky;top:80px}
+.filters h3{font-size:18px}
+.price-range{display:flex;gap:8px}
+.res-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.res-head b{font-size:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:6px 14px;font-size:14px;color:var(--text)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+[data-theme="dark"] .chip.on{background:var(--accent);color:#002f34;border-color:var(--accent)}
+
+/* ---------- Forma elementlari ---------- */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:500}
+.field input,.field select,.field textarea,.inp{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);outline:none}
+.field textarea{height:auto;padding:12px;resize:vertical;min-height:110px}
+.field input:focus,.field select:focus,.field textarea:focus,.inp:focus{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+[data-theme="dark"] .field input:focus,[data-theme="dark"] .inp:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.field small{color:var(--muted);font-size:12px}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--danger)}
+.radio-row{display:flex;gap:10px;flex-wrap:wrap}
+.radio-card{flex:1;min-width:150px;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--radius);padding:12px;cursor:pointer;background:var(--bg)}
+.radio-card input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal)}
+.radio-card b{display:block;font-size:14px}
+.radio-card span{font-size:13px;color:var(--muted)}
+.radio-card:has(input:checked){border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.form-error{color:var(--danger);font-size:14px;min-height:20px;margin-bottom:6px}
+
+/* ---------- Oq bloklar ---------- */
+.box{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.page-title{font-size:26px;font-weight:700;margin:26px 0 18px}
+.empty{background:var(--card);border-radius:var(--radius);padding:48px 20px;text-align:center;box-shadow:var(--shadow)}
+.empty i{font-size:46px;color:var(--muted);margin-bottom:14px}
+.empty p{color:var(--muted);margin-bottom:18px}
+
+/* ---------- E'lon sahifasi ---------- */
+.crumbs{font-size:13px;color:var(--muted);margin:18px 0 14px;display:flex;gap:6px;flex-wrap:wrap}
+.crumbs a{text-decoration:underline}
+.ad-layout{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.ad-photo{background:#000;border-radius:var(--radius);overflow:hidden;margin-bottom:16px;display:grid;place-items:center;aspect-ratio:16/10}
+.ad-photo img{width:100%;height:100%;object-fit:contain}
+.ad-date{font-size:13px;color:var(--muted)}
+.ad-h1{font-size:24px;font-weight:500;margin:8px 0 10px;overflow-wrap:anywhere}
+.ad-price{font-size:30px;font-weight:700;margin-bottom:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tag{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:6px 12px;font-size:14px}
+.box h3{font-size:18px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.3px}
+.desc{white-space:pre-line;overflow-wrap:anywhere}
+.ad-foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:18px;padding-top:12px;font-size:13px;color:var(--muted)}
+.side-actions{display:flex;flex-direction:column;gap:10px}
+.seller{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#002f34;display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.avatar.sm{width:40px;height:40px;font-size:16px}
+.seller b{font-size:17px;display:block}
+.seller small{color:var(--muted)}
+.phone-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:var(--radius);padding:10px 12px;font-weight:700;margin-bottom:10px}
+.own-note{background:rgba(35,229,219,.15);border-radius:var(--radius);padding:12px;font-size:14px;margin-bottom:10px}
+.sold-note{background:var(--bg);border:1px dashed var(--line);border-radius:var(--radius);padding:14px;text-align:center;font-weight:700}
+
+/* ---------- E'lon qo'shish ---------- */
+.form-layout{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start;margin-bottom:40px}
+.img-preview{aspect-ratio:4/3;background:var(--bg);border:1px dashed var(--line);border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;color:var(--muted)}
+.img-preview img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Mening e'lonlarim (qatorlar) ---------- */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tabs button{background:none;border:none;padding:10px 16px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button.on{color:var(--text);border-bottom-color:var(--teal)}
+[data-theme="dark"] .tabs button.on{border-bottom-color:var(--accent)}
+.row-item{display:grid;grid-template-columns:150px 1fr auto;gap:16px;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);margin-bottom:12px;align-items:center}
+.row-item img{width:150px;height:112px;object-fit:cover;border-radius:3px;cursor:pointer}
+.row-item .ri-title{font-weight:500;font-size:16px;cursor:pointer;overflow-wrap:anywhere}
+.row-item .ri-price{font-weight:700;font-size:18px;margin:4px 0}
+.row-item .ri-meta{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- Savatcha va buyurtma ---------- */
+.cart-layout{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;margin-bottom:40px}
+.sum-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:15px}
+.sum-row > :last-child{white-space:nowrap;text-align:right}
+.sum-row.total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:20px;font-weight:700}
+.seller-group{border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.seller-group h4{font-size:14px;color:var(--muted);margin-bottom:8px;font-weight:500}
+.mini-item{display:flex;gap:12px;align-items:center;padding:6px 0}
+.mini-item img{width:56px;height:44px;object-fit:cover;border-radius:3px;flex:none}
+.mini-item .mi-t{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-item .mi-p{font-weight:700;font-size:14px;white-space:nowrap}
+.success-box{max-width:620px;margin:40px auto;text-align:center}
+.success-ic{width:84px;height:84px;border-radius:50%;background:var(--success);color:#fff;display:grid;place-items:center;font-size:40px;margin:0 auto 18px}
+
+/* ---------- Buyurtmalar ---------- */
+.order{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.order.is-new{box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+.order-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.order-head b{font-size:16px}
+.order-body{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.order-body > div{min-width:0}
+.order-info p{font-size:14px;margin-bottom:4px}
+.order-info p span{color:var(--muted)}
+.order-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.order-total{font-size:18px;font-weight:700}
+.status{font-size:13px;font-weight:700;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.status.new{background:#e0f0ff;color:#1554c0}
+.status.accepted{background:#fff4d6;color:#8a5a00}
+.status.shipped{background:#ece3ff;color:#5b2bb5}
+.status.delivered{background:#dcf5e6;color:#11703a}
+.status.cancelled{background:#ffe3dd;color:#b3260b}
+.steps{display:flex;gap:4px;padding:0 16px 14px}
+.step{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.step.done{background:var(--success)}
+.steps-labels{display:flex;justify-content:space-between;padding:0 16px 14px;font-size:12px;color:var(--muted);gap:6px}
+
+/* ---------- Xabarlar (chat) ---------- */
+.chat-layout{display:grid;grid-template-columns:320px 1fr;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);min-height:520px;overflow:hidden;margin-bottom:40px}
+.chat-list{border-right:1px solid var(--line);overflow-y:auto;max-height:620px}
+.chat-li{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+.chat-li:hover,.chat-li.on{background:var(--bg)}
+.chat-li img{width:48px;height:40px;object-fit:cover;border-radius:3px;flex:none}
+.chat-li .cl-t{flex:1;min-width:0}
+.chat-li b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-li p{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--danger);flex:none}
+.chat-main{display:flex;flex-direction:column;min-width:0}
+.chat-top{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chat-top img{width:56px;height:44px;object-fit:cover;border-radius:3px}
+.chat-top b{display:block;overflow-wrap:anywhere}
+.chat-msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:440px;background:var(--bg)}
+.msg{max-width:75%;padding:8px 12px;border-radius:12px;font-size:14px;background:var(--card);align-self:flex-start;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--teal);color:#fff}
+[data-theme="dark"] .msg.me{background:#1d5b60}
+.msg time{display:block;font-size:11px;opacity:.7;margin-top:2px;text-align:right}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:var(--radius);padding:0 12px;background:var(--bg);outline:none}
+.chat-empty{display:grid;place-items:center;flex:1;color:var(--muted);padding:30px;text-align:center}
+
+/* ---------- Oynalar ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,20,22,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);border-radius:8px;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;padding:26px 24px;position:relative}
+.modal-box.small{max-width:380px}
+.modal-box.info-box{max-width:620px}
+.modal-box h2{font-size:22px;margin-bottom:18px;padding-right:30px}
+.modal-x{position:absolute;top:10px;right:12px;background:none;border:none;font-size:30px;line-height:1;color:var(--muted);width:36px;height:36px}
+.auth-tabs{display:flex;margin-bottom:20px;border-bottom:2px solid var(--line);padding-right:30px}
+.auth-tabs button{flex:1;background:none;border:none;padding:10px;font-size:16px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.auth-tabs button.on{color:var(--text);border-bottom-color:var(--teal)}
+[data-theme="dark"] .auth-tabs button.on{border-bottom-color:var(--accent)}
+#auth-form.login .reg-only{display:none}
+#auth-form.register .login-only{display:none}
+.demo-hint{margin-top:14px;font-size:13px;color:var(--muted);background:var(--bg);padding:10px;border-radius:var(--radius)}
+#confirm-text{font-size:16px;margin-bottom:20px}
+.row-btns.end{justify-content:flex-end}
+.modal .row-btns{justify-content:flex-end}
+
+/* footer sahifalari (o'quvchining eski bloki) */
+.info-intro{color:var(--muted);margin-bottom:16px}
+.info-list{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.info-item{display:flex;gap:12px;align-items:flex-start}
+.info-ico{width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.info-item h4{font-size:15px}
+.info-item p{font-size:14px;color:var(--muted)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;gap:10px;background:none;border:none;padding:12px 0;font-size:15px;font-weight:500;color:var(--text);text-align:left}
+.faq-a{display:none;padding:0 0 12px;color:var(--muted);font-size:14px}
+.faq-item.open .faq-a{display:block}
+.contact-form{margin-top:10px}
+
+/* ---------- Bildirishnoma (toast) ---------- */
+.toasts{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;flex-direction:column;gap:10px;max-width:calc(100vw - 32px);width:360px}
+.toast{display:flex;gap:12px;align-items:flex-start;background:var(--card);color:var(--text);border-left:5px solid var(--info);border-radius:var(--radius);box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 14px;animation:tin .25s ease}
+.toast.success{border-left-color:var(--success)}
+.toast.error{border-left-color:var(--danger)}
+.toast.warning{border-left-color:var(--warn)}
+.toast i.t-ic{font-size:20px;margin-top:1px}
+.toast.success i.t-ic{color:var(--success)}
+.toast.error i.t-ic{color:var(--danger)}
+.toast.warning i.t-ic{color:var(--warn)}
+.toast.info i.t-ic{color:var(--info)}
+.toast p{flex:1;font-size:14px}
+.toast button{background:none;border:none;color:var(--muted);font-size:18px;line-height:1}
+.toast.out{animation:tout .25s ease forwards}
+@keyframes tin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tout{to{transform:translateX(30px);opacity:0}}
+
+/* ---------- Footer ---------- */
+.ftr{background:var(--hdr-bg);color:#cfe3e4;margin-top:30px}
+.ftr-in{max-width:1240px;margin:0 auto;padding:28px 16px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+.ftr-brand{display:flex;gap:12px;align-items:center}
+.ftr-brand strong{color:#fff;font-size:18px}
+.ftr-brand p{font-size:13px}
+.ftr-links{display:flex;gap:20px;flex-wrap:wrap}
+.ftr-links a:hover{color:#fff;text-decoration:underline}
+.ftr-note{width:100%;font-size:12px;opacity:.7}
+
+/* ---------- Mayda yordamchilar ---------- */
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--teal)}
+.chat-top small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.only-mobile{display:none!important}
+@media (max-width:900px){ .only-mobile{display:inline-flex!important} }
+
+/* ---------- Pastki menyu (faqat telefon) ---------- */
+.bottom-nav{display:none}
+
+/* =================== ADAPTIV =================== */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .cats{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:900px){
+  .list-layout,.ad-layout,.form-layout,.cart-layout{grid-template-columns:1fr}
+  .filters{position:static}
+  .chat-layout{grid-template-columns:1fr}
+  .chat-layout.has-open .chat-list{display:none}
+  .chat-layout:not(.has-open) .chat-main{display:none}
+  .chat-list{border-right:none;max-height:none}
+}
+@media (max-width:700px){
+  body{font-size:14px;padding-bottom:64px}
+  .hide-mobile{display:none!important}
+  .hdr-in{height:56px;padding:0 10px}
+  .logo{font-size:20px}
+  .logo-mark{min-width:32px;height:32px;font-size:17px;padding:0 6px}
+  .logo-text{font-size:17px}
+  .hdr-actions{gap:2px}
+  .hdr-icon,.hdr-user{min-width:36px;padding:0 6px}
+  .drop{position:static}
+  .drop-panel{left:8px;right:8px;width:auto;top:56px;max-width:none}
+  .hero{padding:20px 0}
+  .big-search{flex-direction:column}
+  .bs-city{border-left:none;border-top:1px solid var(--line);width:100%}
+  .bs-q,.bs-city{height:52px;flex:none}
+  .big-search .btn{height:48px}
+  .sec-title{font-size:21px;margin:26px 0 14px}
+  .cats{grid-template-columns:repeat(4,1fr);gap:6px}
+  .cat{font-size:12px;padding:2px;gap:6px}
+  .cat-ic{width:60px;height:60px;font-size:22px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card-body{padding:8px 10px 10px}
+  .card-title{font-size:14px;padding-right:24px;min-height:36px}
+  .card-price{font-size:16px}
+  .card-fav{top:6px;right:6px;font-size:18px}
+  .page-title{font-size:21px;margin:18px 0 12px}
+  .ad-h1{font-size:20px}
+  .ad-price{font-size:24px}
+  .box{padding:16px}
+  .row-item{grid-template-columns:96px 1fr;gap:12px}
+  .row-item img{width:96px;height:76px}
+  .row-item .row-btns{grid-column:1 / -1;justify-content:flex-start}
+  .order-body{grid-template-columns:1fr}
+  .steps-labels{font-size:10px}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;height:60px;background:var(--card);border-top:1px solid var(--line);z-index:55;justify-content:space-around;align-items:stretch}
+  .bottom-nav a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--muted);min-width:0}
+  .bottom-nav a i{font-size:19px}
+  .bottom-nav a.on{color:var(--text);font-weight:700}
+  .bottom-nav .bn-plus i{background:var(--teal);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+  [data-theme="dark"] .bottom-nav .bn-plus i{background:var(--accent);color:#002f34}
+  .bottom-nav .badge{top:4px;right:calc(50% - 22px)}
+  .toasts{left:16px;right:16px;bottom:76px;width:auto}
+  .ftr{margin-top:20px}
+  .ftr-in{padding:20px 16px}
+}
+
+/* ---------- API: dollar narxi, manba qatori, rasm galereyasi ---------- */
+.usd{font-size:12px;color:var(--muted)}
+.ad-price .usd{font-size:15px;font-weight:400;margin-left:8px}
+.api-info{margin-top:12px;font-size:13px;color:var(--muted)}
+.api-info i{margin-right:4px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin:-6px 0 16px;padding-bottom:4px}
+.thumbs img{width:76px;height:58px;flex:none;object-fit:cover;border-radius:3px;border:2px solid transparent;cursor:pointer;background:var(--card)}
+.thumbs img.on{border-color:var(--teal)}
+[data-theme="dark"] .thumbs img.on{border-color:var(--accent)}
